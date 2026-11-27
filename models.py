@@ -56,6 +56,18 @@ class Spectacle:
 
         return self.nom == autre.nom and self.heure == autre.heure
 
+    def reserver(self):
+
+        if self.statut == "complet" or self.places <= 0:
+           return False
+
+        self.places -= 1
+
+        if self.places == 0:
+            self.statut = "complet"
+
+        return True
+
         
 class Journee:
     

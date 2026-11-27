@@ -13,18 +13,30 @@ class Registre:
         self.liste_reservations = liste_reservations
 
     def ajouter(self, nom_client, billet):
+
+        spectacle = billet.spectacle
+
+        if not spectacle.reserver():
+            return False
+
         nouvelle_reservation = {
             "nom_client": nom_client,
             "billet": billet
         }
-        
+
         self.liste_reservations.append(nouvelle_reservation)
+
+        return True
 
     def lister(self):
         return self.liste_reservations
 
     def total(self):
         return len(self.liste_reservations)
+
+
+
+       
 
 
 #TESTS TERMINAL
