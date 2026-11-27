@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 from models import Festival, Spectacle, Journee
+from triage import obtenir_programme
 
 app = Flask(__name__)
 
@@ -74,8 +75,13 @@ festival_objet = Festival(
 @app.route("/")
 def accueil():
     tri = request.args.get("tri", "jour")
-    # Construction du programme par jour (par défaut, avant la story 2)
-    programme = {j.nom: j.spectacles for j in festival_objet.journees}
+
+
+    # Construction du programme selon tri (story 2)
+
+    programme = obtenir_programme(festival_objet, tri)
+    
+
     return render_template("accueil.html", festival=festival_objet, programme=programme, tri=tri)
 
 
