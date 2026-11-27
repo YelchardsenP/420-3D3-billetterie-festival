@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request
 from models import Festival, Spectacle, Journee
 from triage import obtenir_programme
+from registre import Registre
 
 app = Flask(__name__)
 
