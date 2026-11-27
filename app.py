@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request
+from models import Festival, Spectacle, Journee
 
 app = Flask(__name__)
 
@@ -35,13 +36,47 @@ FESTIVAL = {
     ]
 }
 
+# Conversion du dicto en objets Python
+
+journees_objets = []
+
+for journee_data in FESTIVAL["journees"]:
+
+    spectacles_objets = []
+
+    for spectacle_data in journee_data["spectacles"]:
+
+        spectacle = Spectacle(
+            nom=spectacle_data["nom"],
+            scene=spectacle_data["scene"],
+            heure=spectacle_data["heure"],
+            categorie=spectacle_data["categorie"],
+            places=spectacle_data["places"],
+            prix_base=spectacle_data["prix_base"],
+            statut=spectacle_data.get("statut", "disponible")
+        )
+        
+        spectacles_objets.append(spectacle)
+
+    journee = Journee(
+        nom=journee_data["nom"],
+        spectacles=spectacles_objets
+    )
+
+    journees_objets.append(journee)
+
+festival_objet = Festival(
+    nom=FESTIVAL["nom"],
+    journees=journees_objets
+)
+
 
 @app.route("/")
 def accueil():
     tri = request.args.get("tri", "jour")
     # Construction du programme par jour (par défaut, avant la story 2)
-    programme = {j["nom"]: j["spectacles"] for j in FESTIVAL["journees"]}
-    return render_template("accueil.html", festival=FESTIVAL, programme=programme, tri=tri)
+    programme = {j.nom: j.spectacles for j in festival_objet.journees}
+    return render_template("accueil.html", festival=festival_objet, programme=programme, tri=tri)
 
 
 if __name__ == "__main__":
