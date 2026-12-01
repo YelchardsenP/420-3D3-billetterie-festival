@@ -1,8 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for
-from models import Festival, Spectacle, Journee
+from models.models import Festival, Spectacle, Journee
 from triage import obtenir_programme
 from registre import Registre
-from billets import get_billet
+from models.billet_factory import get_billet
 
 app = Flask(__name__)
 
